@@ -23,6 +23,20 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_photo(photo=MY_PHOTO_ID, caption=caption)
 
 
+async def count_users(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    # تحقق من أنك أنت المطور (استبدل 123456789 بـ ID الخاص بك)
+    if update.effective_user.id == 6904264075:
+        try:
+            with open("users.txt", "r") as f:
+                count = len(f.readlines())
+            await update.message.reply_text(f"عدد مستخدمي البوت الحالي هو: {count}")
+        except FileNotFoundError:
+            await update.message.reply_text("لا يوجد مستخدمون بعد.")
+    else:
+        await update.message.reply_text("هذا الأمر للمطور فقط.")
+
+# لا تنسَ إضافة هذا السطر في دالة main لتعريف الأمر
+# app.add_handler(CommandHandler("users", count_users))
 
 async def check_balance(update: Update, context: ContextTypes.DEFAULT_TYPE):
     phone = update.message.text
